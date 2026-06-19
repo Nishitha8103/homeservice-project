@@ -1,0 +1,72 @@
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+.logo-image {
+  width: 1.2em;
+  height: 1.2em;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+  transition: all 0.3s ease;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 1em;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.logo-text::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+}
+
+/* For white backgrounds (like header) */
+.logo-container.white .logo-text {
+  background: none;
+  -webkit-text-fill-color: white;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container.white .logo-text::after {
+  background: white;
+}
+
+/* Hover effects */
+.logo-container:hover .logo-image {
+  transform: scale(1.08) rotate(2deg);
+  filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.4));
+}
+
+.logo-container:hover .logo-text {
+  transform: translateX(3px);
+  letter-spacing: 0px;
+}
+
+.logo-container:hover .logo-text::after {
+  width: 100%;
+}
+
+.logo-container.white:hover .logo-image {
+  filter: drop-shadow(0 4px 8px rgba(255, 255, 255, 0.3));
+}
+

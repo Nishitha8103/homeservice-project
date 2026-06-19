@@ -1,0 +1,43 @@
+/* ===============================
+   CUSTOMER REGISTER BACKGROUND
+================================ */
+
+.customer-register-bg {
+  position: relative;
+  min-height: 100vh;
+
+  /* 🔥 OVERRIDE Auth.css gradient */
+  background: none !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* background image */
+.customer-register-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/bg/customerRegister.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* dark overlay */
+.customer-register-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* card stays above everything */
+.customer-register-bg .auth-card {
+  position: relative;
+  z-index: 2;
+}
